@@ -16,7 +16,7 @@ Dans le fichier `composer.json` du projet Laravel, ajouter :
 "repositories": [
   {
     "type": "vcs",
-    "url": "https://github.com/HeSystems/hesystems-jwt.git"
+    "url": "https://github.com/RomualdAKM/easy-jwt"
   }
 ]
 
