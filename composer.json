@@ -1,0 +1,40 @@
+{
+    "name": "hesystems/jwt",
+    "description": "A simple and efficient JWT package for Laravel",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "HeSystems",
+            "email": "support@hesystems.com"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "illuminate/support": "^8.0|^9.0|^10.0|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "HeSystems\\Jwt\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HeSystems\\Jwt\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HeSystems\\Jwt\\HeSystemsServiceProvider"
+            ],
+            "aliases": {
+                "Jwt": "HeSystems\\Jwt\\Facades\\Jwt"
+            }
+        }
+    },
+    "require-dev": {
+        "orchestra/testbench": "^6.0|^7.0|^8.0|^9.0",
+        "phpunit/phpunit": "^9.0|^10.0"
+    }
+}
