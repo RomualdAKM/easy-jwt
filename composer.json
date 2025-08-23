@@ -3,6 +3,7 @@
     "description": "A simple and efficient JWT package for Laravel",
     "type": "library",
     "license": "MIT",
+    
     "authors": [
         {
             "name": "HeSystems",
@@ -28,5 +29,10 @@
                 "Jwt": "HeSystems\\Jwt\\Facades\\Jwt"
             }
         }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@php artisan vendor:publish --tag=easy-jwt-config --force"
+        ]
     }
 }

@@ -11,7 +11,7 @@ class EasyJwtServiceProvider extends ServiceProvider
     {
         $this->publishes([
             __DIR__ . '/config/jwt.php' => config_path('jwt.php'),
-        ], 'jwt-config');
+        ], 'easy-jwt-config');
     }
 
     public function register()
