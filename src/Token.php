@@ -34,7 +34,7 @@ class Token
         return $decoded;
     }
 
-    public function generate(array $user, int $ttl = 3600): string
+    public function generate( mixed $user, int $ttl = 3600): string
     {
         $header = ['typ' => 'JWT', 'alg' => 'HS256'];
 
