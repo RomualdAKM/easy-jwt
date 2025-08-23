@@ -112,8 +112,8 @@ class Token
             $request->merge(["user" => $user]);
             return $next($request);
 
-        } catch (Exception) {
-            return response()->json(["message" => "Unauthenticated"], 403);
+        } catch (Exception $e) {
+            return response()->json(["message" => "Unauthenticated", $e->getMessage()], 403);
         }
 
 
