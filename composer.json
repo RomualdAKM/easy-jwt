@@ -13,8 +13,9 @@
     "require": {
         "php": "^8.0",
         "illuminate/support": "^8.0|^9.0|^10.0|^11.0",
-        "illuminate/http": "^8.0|^9.0|^10.0|^11.0",
-        "symfony/http-foundation":"8.0|^9.0|^10.0|^11.0"
+        "illuminate/http": "*",
+        "symfony/http-foundation": "*"
+        
     },
     "autoload": {
         "psr-4": {
@@ -31,10 +32,6 @@
                 "Jwt": "HeSystems\\Jwt\\Facades\\Jwt"
             }
         }
-    },
-    "scripts": {
-        "post-autoload-dump": [
-            "@php artisan vendor:publish --tag=easy-jwt-config --force"
-        ]
     }
+    
 }
