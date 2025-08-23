@@ -5,10 +5,10 @@ namespace HeSystems\Jwt\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static string generate(array $payload)
- * @method static array decode(string $jwt)
+ * @method static string generate(array $user, int $ttl)
+ * @method static array getUser(string $jwt)
  */
-class Jwt extends Facade
+class EasyJwt extends Facade
 {
     protected static function getFacadeAccessor()
     {

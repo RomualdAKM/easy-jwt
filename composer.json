@@ -18,23 +18,15 @@
             "HeSystems\\Jwt\\": "src/"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "HeSystems\\Jwt\\Tests\\": "tests/"
-        }
-    },
+    
     "extra": {
         "laravel": {
             "providers": [
-                "HeSystems\\Jwt\\HeSystemsServiceProvider"
+                "HeSystems\\Jwt\\EasyJwtServiceProvider"
             ],
             "aliases": {
                 "Jwt": "HeSystems\\Jwt\\Facades\\Jwt"
             }
         }
-    },
-    "require-dev": {
-        "orchestra/testbench": "^6.0|^7.0|^8.0|^9.0",
-        "phpunit/phpunit": "^9.0|^10.0"
     }
 }

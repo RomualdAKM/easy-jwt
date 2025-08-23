@@ -5,7 +5,7 @@ namespace HeSystems\Jwt;
 use Illuminate\Support\ServiceProvider;
 use HeSystems\Jwt\Token;
 
-class HeSystemsServiceProvider extends ServiceProvider
+class EasyJwtServiceProvider extends ServiceProvider
 {
     public function boot()
     {

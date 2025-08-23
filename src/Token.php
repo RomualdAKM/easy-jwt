@@ -34,9 +34,16 @@ class Token
         return $decoded;
     }
 
-    public function generate(array $payload): string
+    public function generate(array $user, int $ttl = 3600): string
     {
         $header = ['typ' => 'JWT', 'alg' => 'HS256'];
+
+        $payload = [
+            'sub' => $user['id'] ?? null,   // Subject (user ID)
+            'user' => $user,
+            'iat' => time(),                // Issued at
+            'exp' => time() + $ttl,         // Expiration
+        ];
 
         $base64Header = $this->base64UrlEncode(json_encode($header));
         $base64Payload = $this->base64UrlEncode(json_encode($payload));
@@ -47,7 +54,8 @@ class Token
         return "$base64Header.$base64Payload.$base64Signature";
     }
 
-    public function decode($jwt): array
+
+    private function decode($jwt): array
     {
         if (!is_string($jwt)) {
             throw new Exception('JWT must be a string.');
@@ -76,5 +84,15 @@ class Token
         }
 
         return $payload;
+
+
+
     }
+
+    public function getUser(string $jwt)
+    {
+        return $this->decode($jwt)['user'];
+    }
+
+
 }
