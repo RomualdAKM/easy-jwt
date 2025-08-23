@@ -2,7 +2,10 @@
 
 namespace HeSystems\Jwt;
 
+use Closure;
 use Exception;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class Token
 {
@@ -34,7 +37,7 @@ class Token
         return $decoded;
     }
 
-    public function generate( mixed $user, int $ttl = 3600): string
+    public function generate(mixed $user, int $ttl = 3600): string
     {
         $header = ['typ' => 'JWT', 'alg' => 'HS256'];
 
@@ -92,6 +95,28 @@ class Token
     public function getUser(string $jwt)
     {
         return $this->decode($jwt)['user'];
+    }
+
+
+    public function handle(Request $request, Closure $next): Response
+    {
+
+
+        $parts = (explode(' ', $request->header('Authorization')));
+        $token = $parts[array_key_last($parts)];
+
+
+        try {
+
+            $user = $this->getUser($token);
+            $request->merge(["user" => $user]);
+            return $next($request);
+
+        } catch (Exception) {
+            return response()->json(["message" => "Unauthenticated"], 403);
+        }
+
+
     }
 
 
